@@ -366,7 +366,7 @@
 }
 
 /* Film box = the largest 16:9 area that fits the screen, so nothing is cropped.
-   Its edges fade to transparent, blending into the background instead of hard bars. */
+   Edges are shown as-is (no fade). */
 .ls-video-media {
   position: absolute;
   inset: 0;
@@ -376,14 +376,6 @@
   aspect-ratio: 16 / 9;
   height: auto;
   object-fit: cover; /* box already matches the film's ratio: no crop, no distortion */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%);
-  mask-composite: intersect;
 }
 
 /* Film finished: fade the whole screen out to the portfolio */
